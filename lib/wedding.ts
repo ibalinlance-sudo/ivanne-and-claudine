@@ -353,7 +353,7 @@ export const defaultWedding = {
   photos: {
     slots: {
       hero: { m: "/images/hero-m.webp", d: "/images/hero-d.webp" },
-      savedate: { m: "/images/savedate-m.webp", d: "/images/savedate-d.webp" },
+      savedate: { m: "/images/portrait/couples%20(88).webp", d: "/images/portrait/couples%20(88).webp" },
       ceremony: { d: "/images/ceremony-d.webp" },
       reception: { d: "/images/reception-d.webp" },
       stay: { m: "/images/portrait/couples%20(3).webp", d: "/images/landscape/couples%20(3).webp" },
@@ -371,9 +371,7 @@ export const defaultWedding = {
     } as Record<PhotoSlotKey, PhotoSlot>,
     // Save the Date top photo on phones: crossfades through these portrait photos (empty = use the slot above)
     savedateSlides: [
-      "/images/portrait/couples%20(1).webp",
-      "/images/portrait/couples%20(5).webp",
-      "/images/portrait/couples%20(7).webp",
+      "/images/portrait/couples%20(88).webp",
     ] as string[],
     gallery: [
       "/images/g1-m.webp", "/images/g2-d.webp", "/images/g3-m.webp", "/images/g4-d.webp",
