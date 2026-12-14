@@ -2,16 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { defaultWedding } from "@/lib/wedding";
 import { useWedding } from "./WeddingProvider";
-import Bubbles from "./Bubbles";
-
-// Background sparkles: [left %, top %, size px, twinkle s, delay s, rise px]. Fixed values so server and browser match.
-const SPARKS: [number, number, number, number, number, number][] = [
-  [6, 12, 7, 4.2, -1.1, 26], [17, 34, 4, 3.4, -2.6, 18], [9, 58, 6, 5.0, -0.4, 30], [4, 84, 4, 3.8, -3.1, 22],
-  [24, 76, 5, 4.6, -1.9, 24], [31, 18, 4, 3.2, -0.7, 16], [93, 10, 6, 4.4, -2.2, 28], [84, 30, 4, 3.6, -1.4, 20],
-  [96, 52, 7, 5.2, -3.6, 32], [88, 74, 5, 4.0, -0.9, 22], [77, 90, 4, 3.4, -2.8, 18], [70, 8, 4, 3.9, -1.6, 20],
-  [48, 4, 5, 4.8, -3.3, 24], [56, 95, 6, 4.3, -2.0, 26], [40, 88, 4, 3.5, -0.3, 18], [14, 96, 5, 4.1, -2.4, 22],
-  [64, 46, 3, 3.1, -1.2, 14], [36, 50, 3, 3.3, -2.9, 14],
-];
 
 const SPOTLIGHT_MS = 2800;
 
@@ -61,15 +51,6 @@ export default function Reminders() {
   }, [inView, held, active, photos.length]);
   return (
     <section id="reminders" className="section reminders grain">
-      {/* moving background: slow blush and terracotta glows, rising glassy bubbles and twinkling sparkles */}
-      <div className="gr-bg" aria-hidden>
-        <span className="gr-glow gr-glow-1" /><span className="gr-glow gr-glow-2" /><span className="gr-glow gr-glow-3" />
-        {SPARKS.map(([x, y, size, dur, delay, rise], i) => (
-          <span key={i} className="gr-spark" style={{ left: `${x}%`, top: `${y}%`, width: size, height: size,
-            animationDuration: `${dur}s, ${dur * 3}s`, animationDelay: `${delay}s, ${delay * 2}s`, "--rise": `${-rise}px` } as React.CSSProperties} />
-        ))}
-      </div>
-      <Bubbles variant="scatter" />
       <div className="container gr">
         {photos.length > 0 && (
           <div ref={row} className={`gr-photos ${seen ? "is-dealt" : ""}`} aria-hidden onMouseLeave={() => setHeld(false)}>

@@ -92,7 +92,7 @@ export const defaultWedding = {
     { time: "1:30 PM", label: "Cake Cutting" },
     { time: "2:00 PM", label: "First Dance & Party" },
     { time: "3:00 PM", label: "Send-Off" },
-  ] as { time: string; label: string; place?: string; note?: string; icon?: string }[], // place = location; icon: picked from the label (lib/timeline.ts), or name one
+  ] as { time: string; label: string; place?: string; note?: string; icon?: string }[], // place = location (shown in italic under the moment)
 
   // Where to Stay: recommended hotels for out-of-town guests (the section hides itself when the list is empty)
   accommodation: {
@@ -316,6 +316,14 @@ export const defaultWedding = {
 
   // Opening screen (the envelope). Dashboard → Opening. Names, date, time and venue come from the other tabs.
   opening: {
+    loaderTitle: "Counting down…",
+    loaderReady: "Almost ready for",
+    loaderCraft: "Crafting your invitation experience",
+    loaderSeconds: 12, // how long the loading screen plays before "You are invited" (12–20 seconds)
+    loaderPercent: true, // 0–100% under the progress bar
+    youAre: "You are",
+    invitedWord: "Invited!",
+    openButton: "Open Invitation",
     eyebrow: "Together with their families",
     hint: "Tap the seal to open",
     invited: "You are invited",
@@ -328,7 +336,7 @@ export const defaultWedding = {
     cardClosing: "We can't wait to celebrate with you",
     showHashtag: true,
     button: "View Invitation",
-    countdown: true,
+    countdown: true, // the "52 more days to go" line on the loading screen
     countText: "to go", // "48 days to go"
     todayText: "Today is the day",
     // handwritten captions on the 12 collage prints (only the polaroids — 1, 3, 5, 7, 8, 10, 12 — show one)
@@ -336,7 +344,7 @@ export const defaultWedding = {
     bouquet: "/decoration/corner-deco.webp", // transparent image over an envelope corner; "" = none (see BOUQUETS in lib/opening.ts)
     bouquetSide: "left" as "left" | "right",
     seal: "/monogram/seal.webp", // wax seal picture (cracks in two on opening); "" = the drawn seal in the envelope colours
-    dust: true, // floating golden specks
+    dust: true, // a few faint drifting specks on "You are invited"
     colors: {} as Record<string, string>, // envelope / liner / seal colours, see lib/opening.ts ({} = original)
   },
 
@@ -354,7 +362,9 @@ export const defaultWedding = {
       rsvp: { m: "/images/rsvp-m.webp", d: "/images/rsvp-d.webp" },
       thanks: { m: "/images/thanks-m.webp", d: "/images/thanks-d.webp" },
       card: { d: "/images/landscape/couples%20(13).webp" },
-      // photos fanned out of the envelope, either side of the card (opening screen)
+      // opening: loading-screen and "You are invited" backgrounds, and the Month / Day / Year cards
+      loader: { m: "/images/hero-m.webp", d: "/images/hero-d.webp" },
+      invite: { m: "/images/savedate-m.webp", d: "/images/savedate-d.webp" },
       envLeft: { m: "/images/portrait/couples%20(13).webp" },
       envRight: { m: "/images/portrait/couples%20(15).webp" },
       envCenter: { m: "/images/portrait/couples%20(6).webp" },
@@ -414,9 +424,11 @@ export const photoSlotInfo = {
   rsvp: "RSVP background",
   thanks: "Thank You background",
   card: "Invitation card (inside the envelope)",
-  envLeft: "Envelope photo — left of the card",
-  envRight: "Envelope photo — right of the card",
-  envCenter: "Envelope photo — center, in front",
+  loader: "Loading screen background",
+  invite: "“You are invited” background",
+  envLeft: "Loading screen — Month card",
+  envCenter: "Loading screen — Day card",
+  envRight: "Loading screen — Year card",
 } as const;
 export type PhotoSlotKey = keyof typeof photoSlotInfo;
 

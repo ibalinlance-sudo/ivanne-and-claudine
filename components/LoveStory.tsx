@@ -6,8 +6,6 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { useWedding } from "./WeddingProvider";
 import { photoSide } from "@/lib/wedding";
-import SectionDeco from "./SectionDeco";
-import Bubbles from "./Bubbles";
 
 export default function LoveStory() {
   const { loveStory } = useWedding();
@@ -45,9 +43,7 @@ export default function LoveStory() {
   if (!chapters.length) return null;
 
   return (
-    <section id="love-story" className="section sec-cream grain story has-deco">
-      <SectionDeco spots={["tr", "bl", "ml"]} />
-      <Bubbles variant="scatter" />
+    <section id="love-story" className="section sec-cream grain story">
       <div className="container">
         <header className="sec-head reveal">
           <p className="eyebrow">{loveStory.eyebrow}</p>

@@ -3,8 +3,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import qrcode from "qrcode-generator";
 import { useWedding, usePhotoSlot } from "./WeddingProvider";
-import Timeline from "./Timeline";
-import SectionDeco from "./SectionDeco";
 
 const SLIDE_MS = 5000;
 
@@ -115,8 +113,7 @@ export default function Venues() {
     : [ceremony, reception];
 
   return (
-    <section id="details" className="section sec-ivory grain has-deco">
-      <SectionDeco spots={["tl", "br", "mr", "ml"]} />
+    <section id="details" className="section sec-ivory grain">
       <div className="container">
         <header className="sec-head reveal">
           <p className="eyebrow">The Wedding Day</p>
@@ -133,7 +130,17 @@ export default function Venues() {
             <header className="sec-head reveal">
               <p className="eyebrow">Order of the Day</p>
             </header>
-            <Timeline items={wedding.schedule} />
+            <ol className="tl reveal">
+              {wedding.schedule.map((s, i) => (
+                <li key={s.label + i} style={{ ["--i" as string]: i }}>
+                  <span className="tl-dot" aria-hidden />
+                  <span className="tl-time">{s.time}</span>
+                  <span className="tl-label">{s.label}</span>
+                  {s.place && <span className="tl-place">{s.place}</span>}
+                  {s.note && <span className="tl-note">{s.note}</span>}
+                </li>
+              ))}
+            </ol>
           </div>
         )}
       </div>

@@ -22,7 +22,6 @@ import ThankYou from "@/components/ThankYou";
 import Gifts from "@/components/Gifts";
 import Footer from "@/components/Footer";
 import RevealObserver from "@/components/RevealObserver";
-import Particles from "@/components/Particles";
 import { WeddingProvider } from "@/components/WeddingProvider";
 import { getContent } from "@/lib/content";
 import { findInvite, forClient } from "@/lib/wedding";
@@ -86,7 +85,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
       </main>
       <Footer />
       <RevealObserver />
-      <Particles />
     </WeddingProvider>
   );
 }
