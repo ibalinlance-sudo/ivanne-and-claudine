@@ -33,7 +33,7 @@ export const defaultWedding = {
   },
 
   // Background music (loops after the envelope opens)
-  music: "/audio/Goodness%20Of%20God%20X%20Oceans%20X%20Gratitude%20(Wedding%20Entrance%20version).mp3",
+  music: "/audio/elijah%20woods%20-%2024%207%2C%20365%20(Lyrics)%20(1).mp3",
 
   // Ceremony at the cathedral, reception at The Village Royale (components/Venues.tsx shows them as two venues).
   ceremony: {
@@ -83,15 +83,15 @@ export const defaultWedding = {
 
   // Order of the day (edit times in the dashboard)
   schedule: [
-    { time: "8:00 AM", label: "Entourage Assembly", place: "Metropolitan Cathedral Parish of St. John the Evangelist" },
-    { time: "8:30 AM", label: "Guest Arrival", place: "Metropolitan Cathedral Parish of St. John the Evangelist", note: "Kindly be seated 30 minutes before the ceremony" },
-    { time: "9:00 AM", label: "Wedding Ceremony", place: "Metropolitan Cathedral Parish of St. John the Evangelist" },
-    { time: "10:30 AM", label: "Photo Session" },
+    { time: "8:00 AM", label: "Entourage Assembly", place: "Metropolitan Cathedral Parish of St. John the Evangelist", icon: "entourage-call" },
+    { time: "8:30 AM", label: "Guest Arrival", place: "Metropolitan Cathedral Parish of St. John the Evangelist", note: "Kindly be seated 30 minutes before the ceremony", icon: "guests-arrive" },
+    { time: "9:00 AM", label: "Wedding Ceremony", place: "Metropolitan Cathedral Parish of St. John the Evangelist", icon: "ceremony" },
+    { time: "10:30 AM", label: "Photo Session", icon: "photos" },
     { time: "12:00 PM", label: "Program Proper", place: "The Village Royale", icon: "program" },
-    { time: "12:30 PM", label: "Wedding Lunch", place: "The Village Royale" },
-    { time: "1:30 PM", label: "Cake Cutting" },
-    { time: "2:00 PM", label: "First Dance & Party" },
-    { time: "3:00 PM", label: "Send-Off" },
+    { time: "12:30 PM", label: "Wedding Lunch", place: "The Village Royale", icon: "feast" },
+    { time: "1:30 PM", label: "Cake Cutting", icon: "cake" },
+    { time: "2:00 PM", label: "First Dance & Party", icon: "dance" },
+    { time: "3:00 PM", label: "Send-Off", icon: "sendoff" },
   ] as { time: string; label: string; place?: string; note?: string; icon?: string }[], // place = location (shown in italic under the moment)
 
   // Where to Stay: recommended hotels for out-of-town guests (the section hides itself when the list is empty)
@@ -122,14 +122,23 @@ export const defaultWedding = {
   ],
 
   dressCode: {
-    subtitle: "Deep Cocoa · Terracotta · Dusty Blush", // under the title (the motif's name); "" = none
-    guideImage: "/images/details/guest.webp", // attire illustration under the banner; "" = none
+    subtitle: "Soft · Romantic · Dreamy", // under the title (the motif's name); "" = none
+    guideImage: "/images/details/guest-attire.webp", // attire illustration under the banner; "" = none
     showGuide: true,
     kind: "Strictly Formal", // heading above the color circles; "" = none
     showMotif: true, // the color circles
-    intro: "Please dress in formal attire in our wedding colors. Kindly avoid casual clothes, casual shoes and white-colored attire.", // "" = none
+    paletteImage: "/images/details/palette.webp", // shown instead of the color circles; "" = use the circles
+    intro: "Come dressed in formal attire in our soft, romantic palette of dusty rose, blush, champagne, beige and taupe. We kindly ask that you skip casual wear and white, which we save for the bride.", // "" = none
     showGroups: true, // the dress groups (all start closed; tap to open)
     groups: [
+      {
+        title: "Principal Sponsors",
+        gentlemen: "A cream or ivory barong Tagalog with black trousers and black leather shoes",
+        ladies: "A floor-length gown in champagne or soft nude, in satin or chiffon",
+        colors: ["#E2C3A6", "#F5E8DA", "#1C1A18", "#6B1E22"],
+        image: "/images/details/sponsors.webp",
+        hidden: false,
+      },
       {
         title: "Secondary Sponsors",
         gentlemen: "Beige or sand-toned suits, white dress shirt, brown accessories and brown leather shoes",
@@ -148,10 +157,10 @@ export const defaultWedding = {
       },
       {
         title: "Guests",
-        gentlemen: "Semi-formal dress shirts, tailored trousers, or coordinated suit separates in complementary colors",
-        ladies: "Semi-formal dresses in peach, coral, teal, seafoam and warm sand",
-        colors: ["#F2B8A0", "#E8836B", "#4E8C88", "#A8D5C6", "#D9C2A0"],
-        image: "/images/details/guest.webp",
+        gentlemen: "A long-sleeved dress shirt in dusty rose, cream, beige or taupe, tailored trousers in a warm neutral and brown leather shoes. A jacket is welcome but not required.",
+        ladies: "A floor-length or midi gown in a soft, flowing fabric like satin or chiffon, in dusty rose, blush, champagne, beige or taupe.",
+        colors: ["#CD9D8A", "#E5C5B9", "#DDCABB", "#D2B8A4", "#AF947F"],
+        image: "/images/details/guest-attire.webp",
         hidden: false,
       },
     ] as DressGroup[],

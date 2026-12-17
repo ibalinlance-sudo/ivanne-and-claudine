@@ -42,7 +42,16 @@ export default function DressCodeEditor({ c, up, connected }: { c: Wedding; up: 
         <Area label="Note under the colors" value={dc.intro} onChange={(v) => set({ intro: v })} hint="Leave empty to hide it." />
       </Card>
 
-      <Card title="Attire by group">
+      <Card title="Attire by group" aside={
+        <button className="db-btn db-btn-ghost" onClick={() => window.confirm("Use the suggested guest look? This replaces the line under the title, the attire guide image, the note under the colors and the Guests group (wording, palette and image). Other groups stay as they are.") &&
+          set({
+            subtitle: defaultWedding.dressCode.subtitle, guideImage: defaultWedding.dressCode.guideImage, intro: defaultWedding.dressCode.intro,
+            groups: (() => {
+              const guests = defaultWedding.dressCode.groups.find((g) => g.title === "Guests")!;
+              const has = dc.groups.some((g) => g.title.trim().toLowerCase() === "guests");
+              return has ? dc.groups.map((g) => (g.title.trim().toLowerCase() === "guests" ? { ...guests, hidden: g.hidden } : g)) : [...dc.groups, guests];
+            })(),
+          })}>Use suggested guest look</button>}>
         <Check checked={dc.showGroups !== false} onChange={(v) => set({ showGroups: v })}>Show the group dropdowns (Principal Sponsors, Guests, …)</Check>
         <ObjectList<DressGroup> label="Groups" items={dc.groups} uploadsEnabled={connected} addLabel="Add group"
           onChange={(v) => set({ groups: v })}

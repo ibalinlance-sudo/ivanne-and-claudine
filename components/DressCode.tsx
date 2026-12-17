@@ -39,7 +39,10 @@ export default function DressCode() {
         )}
         <div className="narrow">
           {dc.kind && <p className="dress-kind reveal">{dc.kind}</p>}
-          {showMotif && (
+          {dc.showMotif !== false && dc.paletteImage ? (
+            <img className="dress-palette reveal d1" src={dc.paletteImage} alt="Wedding color palette: soft, romantic, dreamy, beige, taupe"
+              width={1310} height={698} loading="lazy" decoding="async" />
+          ) : showMotif && (
             <div className="motif reveal d1">
               {wedding.motif.map((c, i) => (
                 <div key={c.hex + c.name} className="motif-item" style={{ ["--i" as string]: i }}>

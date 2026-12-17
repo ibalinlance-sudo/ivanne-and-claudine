@@ -62,6 +62,20 @@ export function VenueSlides({ images, alt, delay }: { images: string[]; alt: str
   );
 }
 
+/** Line-art icons in /public/images/timeline; a moment without an `icon` gets one from its name. */
+const ICONS = ["arrival", "cake", "ceremony", "cocktail", "dance", "entourage-call", "entrance", "feast", "guests-arrive", "photos", "program", "sendoff", "speeches"];
+const GUESS: [RegExp, string][] = [
+  [/entourage|assembl/i, "entourage-call"], [/guest|arriv/i, "guests-arrive"], [/ceremony|mass|vow/i, "ceremony"],
+  [/photo|picture/i, "photos"], [/cocktail|drink|toast/i, "cocktail"], [/entrance|march/i, "entrance"],
+  [/program/i, "program"], [/lunch|dinner|feast|meal|food/i, "feast"], [/cake/i, "cake"], [/speech|message/i, "speeches"],
+  [/dance|party/i, "dance"], [/send|farewell|depart/i, "sendoff"],
+];
+function iconFor(s: { label: string; icon?: string }) {
+  const k = s.icon?.trim().toLowerCase();
+  if (k && ICONS.includes(k)) return k;
+  return GUESS.find(([re]) => re.test(s.label))?.[1];
+}
+
 type VenueInfo = ReturnType<typeof useWedding>["reception"] & { credit?: string; creditUrl?: string };
 
 function Venue({ v, i }: { v: VenueInfo; i: number }) {
@@ -129,17 +143,29 @@ export default function Venues() {
           <div className="schedule">
             <header className="sec-head reveal">
               <p className="eyebrow">Order of the Day</p>
+              <h3 className="tl-title">Timeline</h3>
+              <p className="tl-script">our wedding day</p>
+              <p className="tl-intro">From the first arrival to the last farewell, here is how we will spend this day together.</p>
+              <div className="rule" />
             </header>
             <ol className="tl reveal">
-              {wedding.schedule.map((s, i) => (
-                <li key={s.label + i} style={{ ["--i" as string]: i }}>
-                  <span className="tl-dot" aria-hidden />
-                  <span className="tl-time">{s.time}</span>
-                  <span className="tl-label">{s.label}</span>
-                  {s.place && <span className="tl-place">{s.place}</span>}
-                  {s.note && <span className="tl-note">{s.note}</span>}
-                </li>
-              ))}
+              {wedding.schedule.map((s, i) => {
+                const icon = iconFor(s);
+                return (
+                  <li key={s.label + i} className={i % 2 ? "tl-flip" : ""} style={{ ["--i" as string]: i }}>
+                    <div className="tl-icon" aria-hidden>
+                      {icon && <Image src={`/images/timeline/${icon}.webp`} alt="" width={150} height={150} sizes="110px" />}
+                    </div>
+                    <span className="tl-dot" aria-hidden />
+                    <div className="tl-text">
+                      <span className="tl-time">{s.time}</span>
+                      <span className="tl-label">{s.label}</span>
+                      {s.place && <span className="tl-place">{s.place}</span>}
+                      {s.note && <span className="tl-note">{s.note}</span>}
+                    </div>
+                  </li>
+                );
+              })}
             </ol>
           </div>
         )}

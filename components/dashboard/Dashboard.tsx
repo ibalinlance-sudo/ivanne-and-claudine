@@ -239,8 +239,8 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
               ))}
               <Card title="Day schedule">
                 <ObjectList label="Timeline" items={c.schedule} onChange={(v) => up((d) => { d.schedule = v; })} addLabel="Add moment"
-                  make={() => ({ time: "", label: "", place: "", note: "" })} titleOf={(it) => it.label} subOf={(it) => it.time}
-                  fields={[{ key: "time", label: "Time" }, { key: "label", label: "Moment" }, { key: "place", label: "Location", wide: true }, { key: "note", label: "Note (optional)", wide: true }]} />
+                  make={() => ({ time: "", label: "", place: "", note: "", icon: "" })} titleOf={(it) => it.label} subOf={(it) => it.time}
+                  fields={[{ key: "time", label: "Time" }, { key: "label", label: "Moment" }, { key: "place", label: "Location", wide: true }, { key: "note", label: "Note (optional)", wide: true }, { key: "icon", label: "Icon (optional: arrival, cake, ceremony, cocktail, dance, entourage-call, entrance, feast, guests-arrive, photos, program, sendoff, speeches; blank = picked from the moment's name)", wide: true }]} />
               </Card>
             </Section>
           )}
