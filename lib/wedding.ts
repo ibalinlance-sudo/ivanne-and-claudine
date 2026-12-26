@@ -32,7 +32,7 @@ export const defaultWedding = {
     imageHeight: 907,
   },
 
-  // Background music (loops after the envelope opens)
+  // Background music (starts on page load, or on the first tap if the browser blocks sound; loops)
   music: "/audio/elijah%20woods%20-%2024%207%2C%20365%20(Lyrics)%20(1).mp3",
 
   // Ceremony at the cathedral, reception at The Village Royale (components/Venues.tsx shows them as two venues).
@@ -256,6 +256,7 @@ export const defaultWedding = {
       { title: "Reception", text: "After the ceremony, join us at The Village Royale for lunch, laughter and dancing." },
       { title: "Seating", text: "All guests will have assigned seats. Kindly follow your assigned seat — our ushers will be happy to help you." },
       { title: "Plus One", text: "Our wedding is strictly by invitation. A plus one is by invitation only." },
+      { title: "Adults Only", text: "While we love your little ones, we have decided to make our special day an adults-only event. Thank you for understanding and celebrating with us." },
       { title: "Parking", text: "Parking is available at both the cathedral and the reception venue." },
       { title: "RSVP", text: "Kindly confirm your attendance through our website on or before February 20, 2027." },
     ] as { title: string; text: string }[],

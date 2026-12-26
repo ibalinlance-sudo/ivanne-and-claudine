@@ -18,7 +18,6 @@ export default function Opening() {
   const [stage, setStage] = useState<Stage>("closed");
   const [solid, setSolid] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [, setPlaying] = useState(false);
   const [guest, setGuest] = useState<string>();
   const audio = useRef<HTMLAudioElement>(null);
 
@@ -66,7 +65,7 @@ export default function Opening() {
   // the wedding playlist "holds" the song while one of its tracks plays and "releases" it when paused or stopped:
   // the song fades out, then fades back in where it left off (only if it was playing before the hold)
   useEffect(() => {
-    let held = false, wasPlaying = false, fade: ReturnType<typeof setInterval> | undefined;
+    let wasPlaying = false, fade: ReturnType<typeof setInterval> | undefined;
     const ramp = (a: HTMLAudioElement, to: number, done?: () => void) => {
       clearInterval(fade);
       fade = setInterval(() => {
@@ -77,15 +76,15 @@ export default function Opening() {
     };
     const hold = () => {
       const a = audio.current;
-      if (!a || held) return;
-      held = true;
+      if (!a || held.current) return;
+      held.current = true;
       wasPlaying = !a.paused;
       if (wasPlaying) ramp(a, 0, () => a.pause());
     };
     const release = () => {
       const a = audio.current;
-      if (!a || !held) return;
-      held = false;
+      if (!a || !held.current) return;
+      held.current = false;
       if (!wasPlaying || userPaused.current) return;
       a.volume = 0;
       a.play().then(() => ramp(a, 0.7)).catch(() => { a.volume = 0.7; });
@@ -105,7 +104,7 @@ export default function Opening() {
   const later = (ms: number, next: Stage) => timers.current.push(setTimeout(() => setStage(next), ms));
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  // "Open Invitation": start the song, then the scene dissolves into the hero
+  // "Open Invitation": make sure the song is playing, then the scene dissolves into the hero
   const open = () => {
     if (stage !== "closed") return;
     window.scrollTo({ top: 0 });
@@ -117,19 +116,28 @@ export default function Opening() {
     later(calm ? 400 : 1900, "open");
   };
 
-  // The "Open Invitation" tap starts the song (browsers only allow sound after a tap). If that is blocked,
-  // the next tap or key press anywhere starts it. It then loops for as long as the page is open.
+  // The song tries to start as soon as the page loads. Most browsers block sound until the visitor touches the page;
+  // then the first tap, click or key press anywhere starts it. It loops for as long as the page is open.
   const userPaused = useRef(false);
+  const held = useRef(false); // the wedding playlist is playing one of its own songs
   const startMusic = () => {
     const a = audio.current;
-    if (!a || userPaused.current) return;
+    if (!a || !a.paused || userPaused.current || held.current) return;
     a.volume = 0.7;
-    a.play().then(() => setPlaying(true)).catch(() => {
-      const retry = () => { if (!userPaused.current) a.play().then(() => setPlaying(true)).catch(() => {}); };
-      window.addEventListener("pointerdown", retry, { once: true });
-      window.addEventListener("keydown", retry, { once: true });
-    });
+    a.play().catch(() => {}); // blocked: the listeners below try again
   };
+  useEffect(() => {
+    const a = audio.current;
+    const q = new URLSearchParams(window.location.search);
+    if (!a || q.has("view") || q.has("upload")) return; // these links skip the opening and stay silent
+    // touchend / click / keydown are the events phones and computers accept as permission to play sound
+    const events = ["touchend", "click", "keydown"] as const;
+    const stop = () => events.forEach((e) => window.removeEventListener(e, startMusic, true));
+    events.forEach((e) => window.addEventListener(e, startMusic, true));
+    a.addEventListener("playing", stop, { once: true });
+    startMusic();
+    return () => { stop(); a.removeEventListener("playing", stop); };
+  }, []);
 
 
   return (
@@ -180,7 +188,7 @@ export default function Opening() {
       {wedding.music && (
         <>
           {/* no on-screen control: the song plays and loops in the background */}
-          <audio ref={audio} src={wedding.music} loop preload="metadata" playsInline onPause={() => setPlaying(false)} onPlay={() => setPlaying(true)} />
+          <audio ref={audio} src={wedding.music} loop preload="auto" playsInline />
         </>
       )}
     </>

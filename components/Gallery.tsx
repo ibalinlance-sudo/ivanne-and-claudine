@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
 import { useWedding } from "./WeddingProvider";
 import { IconCopy } from "./Icons";
 import { useToast, copyText } from "./useToast";
@@ -44,13 +44,12 @@ export default function Gallery() {
         {wedding.hashtag && (
           <div className="gal-tag reveal">
             <p className="gal-tag-hint">Help us capture! Please share your photos and videos with us using our official hashtag</p>
-            <p className="gal-tag-name">
-              {wedding.hashtag}
-              <button type="button" className="gal-tag-copy" aria-label="Copy hashtag" title="Copy hashtag"
-                onClick={async () => (await copyText(wedding.hashtag)) && toast.show("Hashtag copied")}>
-                <IconCopy />
-              </button>
-            </p>
+            {/* --n = character count, so the CSS can size any hashtag to fit on one line */}
+            <p className="gal-tag-name" style={{ "--n": Math.max(wedding.hashtag.length, 1) } as CSSProperties}>{wedding.hashtag}</p>
+            <button type="button" className="gal-tag-copy"
+              onClick={async () => (await copyText(wedding.hashtag)) && toast.show("Hashtag copied")}>
+              <IconCopy /> Copy hashtag
+            </button>
           </div>
         )}
         <div className="gallery-grid">

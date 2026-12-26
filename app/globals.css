@@ -652,6 +652,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .sd-paper::after { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(165, 111, 91, .22); pointer-events: none; }
 .sd-title { font-family: var(--font-script); font-size: clamp(2.8rem, 12vw, 3.4rem); line-height: 1; color: var(--wine); }
 .sd-sub { margin-top: 10px; font-family: var(--font-display); font-style: italic; font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
+/* phones: one line, scaled with the screen */
+@media (max-width: 480px) { .sd-sub { margin-inline: -8px; white-space: nowrap; font-size: min(.7rem, 2.8vw); letter-spacing: .1em; } }
 
 /* MAY / FRIDAY | 14 | 2027 / at 1:30 PM */
 .sd-date { display: flex; flex-direction: column; align-items: center; margin: 26px 0 24px; color: var(--wine); }
@@ -946,21 +948,22 @@ h1, h2, h3, h4, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .ent-names li { opacity: 1; transform: none; transition: none; } }
 
 /* ─── Gallery ─── */
-.gal-tag { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: -8px auto clamp(28px, 5vw, 44px); text-align: center; }
-.gal-tag-hint { font-family: var(--font-display); font-style: italic; font-size: .95rem; letter-spacing: .04em; color: var(--ink-soft); max-width: 30em; padding: 0 12px; }
+.gal-tag { container-type: inline-size; display: flex; flex-direction: column; align-items: center; gap: 6px; margin: -8px auto clamp(28px, 5vw, 44px); text-align: center; }
+.gal-tag-hint { font-family: var(--font-display); font-style: italic; font-size: .95rem; letter-spacing: .04em; color: var(--ink-soft); max-width: 30em; padding: 0 12px; text-wrap: balance; }
+/* one line at any width: font shrinks with the container and the hashtag's length (--n) */
 .gal-tag-name {
-  margin-top: 8px; max-width: 100%; padding: .55em 1.2em; white-space: nowrap;
-  font-family: var(--font-display); font-weight: 500; font-size: clamp(1.15rem, 5.4vw, 1.9rem); line-height: 1.2; letter-spacing: .06em;
-  color: var(--brown); border-top: 1px solid currentColor; border-bottom: 1px solid currentColor;
-  border-color: color-mix(in srgb, var(--brown) 35%, transparent);
+  margin-top: 10px; max-width: 100%; padding: .7em .4em; overflow-wrap: anywhere;
+  font-family: var(--font-display); font-weight: 500; font-size: clamp(.8rem, calc(100cqw / (var(--n, 20) * .66 + 1)), 1.9rem); line-height: 1.25; letter-spacing: .02em;
+  color: var(--brown); border: solid color-mix(in srgb, var(--brown) 35%, transparent); border-width: 1px 0;
 }
-.gal-tag-name { display: inline-flex; align-items: center; gap: .45em; }
 .gal-tag-copy {
-  display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; flex-shrink: 0; padding: 0;
-  border: 0; border-radius: 50%; background: none; color: inherit; font-size: .8em; cursor: pointer; opacity: .7; transition: opacity .2s, background .2s;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; padding: 0 18px;
+  border: 0; border-radius: 999px; background: none; color: var(--brown); cursor: pointer; transition: background .2s;
+  font: 600 .68rem var(--font-body); letter-spacing: .18em; text-transform: uppercase;
 }
-.gal-tag-copy:hover, .gal-tag-copy:focus-visible { opacity: 1; background: color-mix(in srgb, var(--brown) 10%, transparent); }
-.gal-tag-copy svg { width: 1em; height: 1em; }
+.gal-tag-copy:hover { background: color-mix(in srgb, var(--brown) 10%, transparent); }
+.gal-tag-copy:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+.gal-tag-copy svg { width: 14px; height: 14px; }
 .gallery-grid { columns: 2; column-gap: 12px; }
 @media (min-width: 760px) { .gallery-grid { columns: 3; column-gap: 16px; } }
 .g-item { break-inside: avoid; margin-bottom: 12px; overflow: hidden; border: 0; padding: 0; background: none; width: 100%; display: block; }
@@ -1626,7 +1629,7 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .snap-btn svg { width: 15px; height: 15px; }
 @media (hover: hover) { .snap-btn:hover { background: #96604c; } }
-.snap-tag { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; font-family: var(--font-display); font-style: italic; font-size: .95rem; letter-spacing: .02em; color: var(--olive-dark); }
+.snap-tag { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; font-family: var(--font-display); font-style: italic; font-size: min(.95rem, 4vw); letter-spacing: .02em; color: var(--olive-dark); }
 
 .snap-name { width: 100%; padding: 11px 12px; border: 0; border-bottom: 1px solid rgba(129, 83, 66, .3); border-radius: 0; background: transparent; font: 16px var(--font-body); color: var(--ink); text-align: center; }
 .snap-name::placeholder { color: #bc9a8d; font-style: italic; }
